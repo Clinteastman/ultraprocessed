@@ -319,7 +319,9 @@ class NovaClassCaloriesSensor(_Base):
     _attr_state_class = SensorStateClass.TOTAL_INCREASING
 
     def __init__(self, coordinator, entry, cls: int) -> None:
-        super().__init__(coordinator, entry, f"nova{cls}_calories")
+        # Nova4CaloriesSensor already owns the key nova4_calories.
+        key = "nova_class4_calories" if cls == 4 else f"nova{cls}_calories"
+        super().__init__(coordinator, entry, key)
         self._cls = cls
         self._attr_name = f"NOVA {cls} calories"
         self._attr_icon = "mdi:food-apple" if cls == 1 else "mdi:food"
